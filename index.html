@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HW · Alina — London Jobs Mystery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wine: #5C1E2E;
+    --wine-dark: #451522;
+    --gold: #B8873A;
+    --gold-light: #F5E8CE;
+    --bg: #F3E8E2;
+    --card: #FDF9F6;
+    --text: #2C1E22;
+    --muted: #6E5A60;
+    --border: #E5D6CE;
+    --green: #3D6B52;
+    --green-bg: #E6F2EC;
+    --red: #9B2E22;
+    --red-bg: #FBE9E7;
+    --shadow: 0 10px 28px rgba(92, 30, 46, 0.08);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+  }
+
+  /* Top Header */
+  .topbar {
+    background: var(--wine);
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 16px rgba(69, 21, 34, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .badge {
+    background: var(--gold);
+    color: #fff;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .title-text {
+    font-family: 'Lora', serif;
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dots {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.28);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: none;
+  }
+
+  .dot.active {
+    background: var(--gold);
+    transform: scale(1.25);
+    box-shadow: 0 0 0 3px rgba(184, 135, 58, 0.35);
+  }
+
+  .dot.done {
+    background: #8BC4A6;
+  }
+
+  .page-num {
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0.9;
+    margin-left: 4px;
+  }
+
+  /* Main Container */
+  .container {
+    width: 100%;
+    max-width: 920px;
+    margin: 26px auto 100px;
+    padding: 0 18px;
+    flex: 1;
+  }
+
+  .screen {
+    display: none;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 30px 32px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    animation: fadeIn 0.3s ease;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .screen-tag {
+    display: inline-block;
+    background: var(--gold-light);
+    color: var(--wine);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  h1, h2 {
+    font-family: 'Lora', serif;
+    color: var(--wine);
+    line-height: 1.25;
+  }
+
+  h1 { font-size: 28px; margin-bottom: 8px; }
+  h2 { font-size: 23px; margin-bottom: 8px; }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 22px;
+  }
+
+  /* Story Banner */
+  .story-banner {
+    background: linear-gradient(135deg, #5C1E2E 0%, #7B2B3F 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .story-icon {
+    font-size: 40px;
+    flex-shrink: 0;
+  }
+
+  .story-banner h3 {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    margin-bottom: 4px;
+    color: var(--gold-light);
+  }
+
+  .story-banner p {
+    font-size: 14px;
+    opacity: 0.95;
+  }
+
+  /* Vocab Grid */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .vocab-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 12px;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .vocab-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+    box-shadow: 0 6px 16px rgba(184, 135, 58, 0.14);
+  }
+
+  .vocab-emoji {
+    font-size: 32px;
+    margin-bottom: 6px;
+  }
+
+  .vocab-word {
+    font-family: 'Lora', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--wine);
+  }
+
+  .vocab-ipa {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .listen-btn {
+    background: var(--gold-light);
+    color: var(--wine);
+    border: none;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s;
+  }
+
+  .listen-btn:hover {
+    background: #ebd5ab;
+  }
+
+  /* Grammar Toggle Box */
+  .cheat-toggle {
+    background: #fff;
+    border: 1.5px dashed var(--gold);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-top: 8px;
+  }
+
+  .cheat-btn {
+    background: none;
+    border: none;
+    color: var(--wine);
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+  }
+
+  .cheat-content {
+    display: none;
+    margin-top: 14px;
+    font-size: 14px;
+  }
+
+  .cheat-content.open {
+    display: block;
+  }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 13.5px;
+  }
+
+  .mini-table th {
+    background: var(--wine);
+    color: #fff;
+    text-align: left;
+    padding: 8px 10px;
+  }
+
+  .mini-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+  }
+
+  /* Quiz / Game Cards */
+  .q-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .q-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    transition: border-color 0.2s;
+  }
+
+  .q-card.correct-card {
+    border-color: var(--green);
+    background: #FAFDFA;
+  }
+
+  .q-card.wrong-card {
+    border-color: var(--red);
+    background: #FFF9F8;
+  }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .q-prompt {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .q-num {
+    color: var(--gold);
+    font-weight: 800;
+    margin-right: 6px;
+  }
+
+  .options-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .opt-btn {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.18s;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--wine);
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .opt-btn.selected-correct {
+    background: var(--green-bg);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .opt-btn.selected-wrong {
+    background: var(--red-bg);
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .opt-btn.show-right {
+    border-color: var(--green);
+    color: var(--green);
+    background: var(--green-bg);
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+    opacity: 0.92;
+  }
+
+  .feedback-line {
+    margin-top: 9px;
+    font-size: 13.5px;
+    font-weight: 700;
+    min-height: 20px;
+  }
+
+  .fb-ok { color: var(--green); }
+  .fb-err { color: var(--red); }
+
+  /* Sentence Builder */
+  .builder-zone {
+    min-height: 48px;
+    background: var(--bg);
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .chip {
+    background: #fff;
+    border: 1.5px solid var(--wine);
+    color: var(--wine);
+    border-radius: 9px;
+    padding: 6px 13px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+
+  .chip:hover:not(:disabled) {
+    background: var(--wine);
+    color: #fff;
+  }
+
+  .chip.used {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .chip.placed {
+    background: var(--wine);
+    color: #fff;
+  }
+
+  .builder-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .small-btn {
+    border: none;
+    border-radius: 9px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .btn-check { background: var(--wine); color: #fff; }
+  .btn-check:hover { background: var(--wine-dark); }
+  .btn-reset { background: var(--border); color: var(--text); }
+
+  /* Writing Inputs */
+  .write-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+
+  .write-label {
+    display: block;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: var(--wine);
+  }
+
+  .write-hint {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .write-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--card);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .write-input:focus {
+    border-color: var(--wine);
+    background: #fff;
+  }
+
+  /* Mood Selector */
+  .mood-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 22px;
+  }
+
+  .mood-btn {
+    flex: 1;
+    min-width: 150px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+
+  .mood-btn.active {
+    background: var(--gold-light);
+    border-color: var(--gold);
+    color: var(--wine);
+    box-shadow: 0 4px 12px rgba(184, 135, 58, 0.2);
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--wine) 0%, #7A293E 100%);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 16px 24px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 8px 20px rgba(92, 30, 46, 0.25);
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  .submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.7;
+    cursor: default;
+  }
+
+  .status-box {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 600;
+    display: none;
+  }
+
+  .status-box.ok {
+    display: block;
+    background: var(--green-bg);
+    color: var(--green);
+    border: 1px solid var(--green);
+  }
+
+  .status-box.warn {
+    display: block;
+    background: var(--gold-light);
+    color: var(--wine);
+    border: 1px solid var(--gold);
+  }
+
+  /* Bottom Bar */
+  .bottombar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(253, 249, 246, 0.96);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 100%;
+    z-index: 40;
+  }
+
+  .bottom-inner {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .nav-btn {
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+
+  .nav-prev {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    color: var(--text);
+  }
+
+  .nav-prev:hover:not(:disabled) {
+    border-color: var(--wine);
+    color: var(--wine);
+  }
+
+  .nav-next {
+    background: var(--wine);
+    border: 1.5px solid var(--wine);
+    color: #fff;
+  }
+
+  .nav-next:hover:not(:disabled) {
+    background: var(--wine-dark);
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .score-pill {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--wine);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .streak-pill {
+    color: var(--gold);
+  }
+
+  /* Confetti canvas */
+  #confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  @media (max-width: 640px) {
+    .screen { padding: 20px 16px; }
+    h1 { font-size: 23px; }
+    .story-banner { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="badge">HW · Alina</span>
+    <span class="title-text">London Jobs Mystery</span>
+  </div>
+  <div class="progress-wrap">
+    <div class="dots" id="dots"></div>
+    <span class="page-num" id="pageNum">1 / 6</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- SCREEN 1: WELCOME & QUICK REVIEW -->
+  <section class="screen active" id="screen-0">
+    <span class="screen-tag">Mission Briefing · Warm-Up</span>
+    <h1>Welcome to London, Detective Alina!</h1>
+    <p class="subtitle">Emma and Leo need your help! Complete 4 mini-games and 1 boss mission to solve the London Jobs Mystery.</p>
+
+    <div class="story-banner">
+      <div class="story-icon">🕵️‍♀️🇬🇧</div>
+      <div>
+        <h3>Your Mission Today</h3>
+        <p>Practice <strong>12 Jobs</strong> and the verb <strong>"to be" (Negatives &amp; Questions)</strong>. Tap any job card below to listen before you start!</p>
+      </div>
+    </div>
+
+    <div class="vocab-grid" id="vocabGrid"></div>
+
+    <div class="cheat-toggle">
+      <button class="cheat-btn" type="button" onclick="toggleCheat()">
+        <span>🔑</span> <span id="cheatLabel">Show Grammar Key ("to be": Negatives &amp; Questions)</span>
+      </button>
+      <div class="cheat-content" id="cheatContent">
+        <table class="mini-table">
+          <thead>
+            <tr><th>Subject</th><th>Negative (-)</th><th>Question (?)</th><th>Short Answers</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>I</strong></td><td>I'm not</td><td>Am I ...?</td><td>Yes, you are. / No, you aren't.</td></tr>
+            <tr><td><strong>He / She / It</strong></td><td>isn't (is not)</td><td>Is he / she ...?</td><td>Yes, he is. / No, she isn't.</td></tr>
+            <tr><td><strong>We / You / They</strong></td><td>aren't (are not)</td><td>Are you / they ...?</td><td>Yes, I am. / No, they aren't.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: GAME 1 - CLUE HUNTER (VOCABULARY) -->
+  <section class="screen" id="screen-1">
+    <span class="screen-tag">Game 1 · Clue Hunter</span>
+    <h2>Who Is It? 🔎</h2>
+    <p class="subtitle">Read or listen to Emma's clues in London and choose the right job! (+1 point each)</p>
+    <div class="q-list" id="ex1List"></div>
+  </section>
+
+  <!-- SCREEN 3: GAME 2 - FIX LEO'S LIES (NEGATIVES) -->
+  <section class="screen" id="screen-2">
+    <span class="screen-tag">Game 2 · Fix the Lie!</span>
+    <h2>Oops, Leo Is Joking! 😜</h2>
+    <p class="subtitle">Choose the correct negative form (<strong>'m not</strong>, <strong>isn't</strong>, or <strong>aren't</strong>) to fix each sentence.</p>
+    <div class="q-list" id="ex2List"></div>
+  </section>
+
+  <!-- SCREEN 4: GAME 3 - QUESTION BUILDER -->
+  <section class="screen" id="screen-3">
+    <span class="screen-tag">Game 3 · London Detective</span>
+    <h2>Build the Question! 🧩</h2>
+    <p class="subtitle">Tap the words in the right order. Remember: move <strong>Am / Is / Are</strong> to the front!</p>
+    <div class="q-list" id="ex3List"></div>
+  </section>
+
+  <!-- SCREEN 5: GAME 4 - MYSTERY GUEST (SHORT ANSWERS) -->
+  <section class="screen" id="screen-4">
+    <span class="screen-tag">Game 4 · Mystery Guest</span>
+    <h2>Yes or No? ☕</h2>
+    <p class="subtitle">Emma and Leo meet a mystery guest in a cozy London cafe. Read the fact and pick the right short answer!</p>
+    <div class="q-list" id="ex4List"></div>
+  </section>
+
+  <!-- SCREEN 6: BOSS MISSION & SUBMIT -->
+  <section class="screen" id="screen-5">
+    <span class="screen-tag">Boss Mission · Final Step</span>
+    <h2>About You &amp; Finish! 🏆</h2>
+    <p class="subtitle">Write 4 short sentences in English, pick your mood, and send your homework to your teacher.</p>
+
+    <div class="write-card">
+      <label class="write-label" for="w1">1. Who are you?</label>
+      <div class="write-hint">Example: I'm a student. I'm from...</div>
+      <input class="write-input" id="w1" type="text" placeholder="Type your sentence here..." />
+    </div>
+
+    <div class="write-card">
+      <label class="write-label" for="w2">2. Say one job you are NOT (use "I'm not"):</label>
+      <div class="write-hint">Example: I'm not a pilot.</div>
+      <input class="write-input" id="w2" type="text" placeholder="I'm not a ..." />
+    </div>
+
+    <div class="write-card">
+      <label class="write-label" for="w3">3. Pick one family member or friend. What is their job (or what are they NOT)?</label>
+      <div class="write-hint">Example: My mom isn't a doctor. She's a designer.</div>
+      <input class="write-input" id="w3" type="text" placeholder="Type your sentence here..." />
+    </div>
+
+    <div class="write-card">
+      <label class="write-label" for="w4">4. Ask Emma or Leo one Yes/No question:</label>
+      <div class="write-hint">Example: Are you a DJ? / Is Leo from Spain?</div>
+      <input class="write-input" id="w4" type="text" placeholder="Are you ... / Is ...?" />
+    </div>
+
+    <h3 style="font-family:'Lora',serif; color:var(--wine); margin-top:18px;">How was this homework?</h3>
+    <div class="mood-row" id="moodRow">
+      <button type="button" class="mood-btn" data-mood="Super easy and fun!" onclick="selectMood(this)">🌟 Super easy &amp; fun!</button>
+      <button type="button" class="mood-btn" data-mood="Good!" onclick="selectMood(this)">😊 Good!</button>
+      <button type="button" class="mood-btn" data-mood="A little hard" onclick="selectMood(this)">🤔 A little hard</button>
+    </div>
+
+    <button type="button" class="submit-btn" id="submitBtn" onclick="submitHomework()">
+      🚀 Finish &amp; Send Homework
+    </button>
+
+    <div class="status-box" id="statusBox"></div>
+  </section>
+
+</main>
+
+<footer class="bottombar">
+  <div class="bottom-inner">
+    <button class="nav-btn nav-prev" id="prevBtn" onclick="changeScreen(-1)">← Previous</button>
+    <div class="score-pill">
+      <span>⭐ Score: <strong id="scoreVal">0</strong> / 22</span>
+      <span class="streak-pill" id="streakVal">🔥 0</span>
+    </div>
+    <button class="nav-btn nav-next" id="nextBtn" onclick="changeScreen(1)">Next →</button>
+  </div>
+</footer>
+
+<script>
+  const TOTAL_SCREENS = 6;
+  let currentScreen = 0;
+  let totalScore = 0;
+  let streak = 0;
+  let selectedMood = "";
+  let submitted = false;
+
+  const VOCAB = [
+    { word: "student", ipa: "/ˈstjuː.dənt/", emoji: "🎓" },
+    { word: "teacher", ipa: "/ˈtiː.tʃər/", emoji: "👩‍🏫" },
+    { word: "nurse", ipa: "/nɜːrs/", emoji: "🩺" },
+    { word: "doctor", ipa: "/ˈdɒk.tər/", emoji: "👨‍⚕️" },
+    { word: "manager", ipa: "/ˈmæn.ɪ.dʒər/", emoji: "💼" },
+    { word: "scientist", ipa: "/ˈsaɪ.ən.tɪst/", emoji: "🔬" },
+    { word: "pilot", ipa: "/ˈpaɪ.lət/", emoji: "✈️" },
+    { word: "waiter", ipa: "/ˈweɪ.tər/", emoji: "☕" },
+    { word: "farmer", ipa: "/ˈfɑːr.mər/", emoji: "🌾" },
+    { word: "designer", ipa: "/dɪˈzaɪ.nər/", emoji: "🎨" },
+    { word: "DJ", ipa: "/ˌdiːˈdʒeɪ/", emoji: "🎧" },
+    { word: "lawyer", ipa: "/ˈlɔː.jər/", emoji: "⚖️" }
+  ];
+
+  const EX1 = [
+    { id: "Q1", prompt: "This person flies a plane.", options: ["pilot", "waiter", "farmer"], answer: "pilot" },
+    { id: "Q2", prompt: "This person helps students learn at school.", options: ["lawyer", "teacher", "DJ"], answer: "teacher" },
+    { id: "Q3", prompt: "This person brings coffee and food in a cafe.", options: ["scientist", "waiter", "manager"], answer: "waiter" },
+    { id: "Q4", prompt: "This person plays cool music at parties.", options: ["DJ", "nurse", "doctor"], answer: "DJ" },
+    { id: "Q5", prompt: "This person draws clothes, logos, or websites.", options: ["farmer", "pilot", "designer"], answer: "designer" },
+    { id: "Q6", prompt: "This person does experiments in a science lab.", options: ["scientist", "lawyer", "student"], answer: "scientist" }
+  ];
+
+  const EX2 = [
+    { id: "Q1", prompt: "Emma ___ a pilot. She is a student.", options: ["'m not", "isn't", "aren't"], answer: "isn't" },
+    { id: "Q2", prompt: "I ___ a lawyer. I'm eleven years old!", options: ["'m not", "isn't", "aren't"], answer: "'m not" },
+    { id: "Q3", prompt: "They ___ nurses. They are doctors.", options: ["'m not", "isn't", "aren't"], answer: "aren't" },
+    { id: "Q4", prompt: "Leo ___ from Spain. He is from London.", options: ["'m not", "isn't", "aren't"], answer: "isn't" },
+    { id: "Q5", prompt: "We ___ late for school!", options: ["'m not", "isn't", "aren't"], answer: "aren't" },
+    { id: "Q6", prompt: "You ___ a farmer. You are a great designer!", options: ["'m not", "isn't", "aren't"], answer: "aren't" }
+  ];
+
+  const EX3 = [
+    { id: "Q1", words: ["she", "Is", "doctor", "a", "?"], answer: "Is she a doctor ?" },
+    { id: "Q2", words: ["you", "a", "Are", "student", "?"], answer: "Are you a student ?" },
+    { id: "Q3", words: ["from", "he", "Is", "London", "?"], answer: "Is he from London ?" },
+    { id: "Q4", words: ["they", "nurses", "Are", "?"], answer: "Are they nurses ?" },
+    { id: "Q5", words: ["I", "late", "Am", "?"], answer: "Am I late ?" }
+  ];
+
+  const EX4 = [
+    { id: "Q1", prompt: "Fact: You are a student. → Are you a student?", options: ["Yes, I am.", "No, I'm not.", "Yes, you are."], answer: "Yes, I am." },
+    { id: "Q2", prompt: "Fact: Leo is a student, not a DJ. → Is he a DJ?", options: ["Yes, he is.", "No, he isn't.", "No, she isn't."], answer: "No, he isn't." },
+    { id: "Q3", prompt: "Fact: Emma is from London. → Is she from London?", options: ["Yes, she is.", "No, she isn't.", "Yes, he is."], answer: "Yes, she is." },
+    { id: "Q4", prompt: "Fact: Max and Sam are waiters. → Are they waiters?", options: ["Yes, they are.", "No, they aren't.", "Yes, we are."], answer: "Yes, they are." },
+    { id: "Q5", prompt: "Fact: You are on time! → Am I late?", options: ["Yes, you are.", "No, you aren't.", "No, I'm not."], answer: "No, you aren't." }
+  ];
+
+  // Tracking student choices for detailed Formspree report
+  const results = {
+    ex1: {},
+    ex2: {},
+    ex3: {},
+    ex4: {}
+  };
+
+  function speak(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB';
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  }
+
+  function updateScoreUI() {
+    document.getElementById('scoreVal').textContent = totalScore;
+    document.getElementById('streakVal').textContent = '🔥 ' + streak;
+  }
+
+  function toggleCheat() {
+    const el = document.getElementById('cheatContent');
+    const lbl = document.getElementById('cheatLabel');
+    el.classList.toggle('open');
+    lbl.textContent = el.classList.contains('open')
+      ? 'Hide Grammar Key'
+      : 'Show Grammar Key ("to be": Negatives & Questions)';
+  }
+
+  // Render Vocab
+  function renderVocab() {
+    const grid = document.getElementById('vocabGrid');
+    grid.innerHTML = VOCAB.map(v => `
+      <div class="vocab-card" onclick="speak('${v.word}')">
+        <div class="vocab-emoji">${v.emoji}</div>
+        <div class="vocab-word">${v.word}</div>
+        <div class="vocab-ipa">${v.ipa}</div>
+        <button type="button" class="listen-btn">🔊 Listen</button>
+      </div>
+    `).join('');
+  }
+
+  // Render MC Exercises (Ex1, Ex2, Ex4)
+  function renderMC(list, containerId, exKey, withAudio) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = list.map((q, idx) => `
+      <div class="q-card" id="${exKey}-card-${idx}">
+        <div class="q-header">
+          <div class="q-prompt"><span class="q-num">${idx + 1}.</span>${q.prompt}</div>
+          ${withAudio ? `<button type="button" class="listen-btn" onclick="speak(\`${q.prompt.replace(/"/g, '')}\`)">🔊 Listen</button>` : ''}
+        </div>
+        <div class="options-row" id="${exKey}-opts-${idx}">
+          ${q.options.map(opt => `
+            <button type="button" class="opt-btn" onclick="checkMC('${exKey}', ${idx}, \`${opt}\`, this)">${opt}</button>
+          `).join('')}
+        </div>
+        <div class="feedback-line" id="${exKey}-fb-${idx}"></div>
+      </div>
+    `).join('');
+  }
+
+  function checkMC(exKey, idx, chosen, btn) {
+    const listMap = { ex1: EX1, ex2: EX2, ex4: EX4 };
+    const q = listMap[exKey][idx];
+    if (results[exKey][q.id]) return; // already answered
+
+    const isCorrect = chosen === q.answer;
+    results[exKey][q.id] = { chosen, correct: q.answer, isCorrect };
+
+    const card = document.getElementById(`${exKey}-card-${idx}`);
+    const fb = document.getElementById(`${exKey}-fb-${idx}`);
+    const buttons = document.querySelectorAll(`#${exKey}-opts-${idx} .opt-btn`);
+
+    buttons.forEach(b => {
+      b.disabled = true;
+      if (b.textContent === q.answer && !isCorrect) {
+        b.classList.add('show-right');
+      }
+    });
+
+    if (isCorrect) {
+      btn.classList.add('selected-correct');
+      card.classList.add('correct-card');
+      fb.innerHTML = '<span class="fb-ok">✅ Great job! +1 point</span>';
+      totalScore++;
+      streak++;
+    } else {
+      btn.classList.add('selected-wrong');
+      card.classList.add('wrong-card');
+      fb.innerHTML = `<span class="fb-err">❌ Nice try! The right answer is: <strong>${q.answer}</strong></span>`;
+      streak = 0;
+    }
+    updateScoreUI();
+  }
+
+  // Render Sentence Builder (Ex3)
+  const builderState = EX3.map(() => []);
+
+  function renderEx3() {
+    const container = document.getElementById('ex3List');
+    container.innerHTML = EX3.map((q, idx) => `
+      <div class="q-card" id="ex3-card-${idx}">
+        <div class="q-header">
+          <div class="q-prompt"><span class="q-num">${idx + 1}.</span>Put the words in order:</div>
+          <button type="button" class="listen-btn" onclick="speak('${q.answer.replace(' ?', '?')}')">🔊 Hint</button>
+        </div>
+        <div class="builder-zone" id="ex3-zone-${idx}"></div>
+        <div class="word-bank" id="ex3-bank-${idx}">
+          ${q.words.map((w, wIdx) => `
+            <button type="button" class="chip" id="ex3-chip-${idx}-${wIdx}" onclick="pickWord(${idx}, ${wIdx}, '${w}')">${w}</button>
+          `).join('')}
+        </div>
+        <div class="builder-actions">
+          <button type="button" class="small-btn btn-check" id="ex3-check-${idx}" onclick="checkBuilder(${idx})">Check Answer</button>
+          <button type="button" class="small-btn btn-reset" id="ex3-reset-${idx}" onclick="resetBuilder(${idx})">Reset</button>
+        </div>
+        <div class="feedback-line" id="ex3-fb-${idx}"></div>
+      </div>
+    `).join('');
+  }
+
+  function pickWord(qIdx, wIdx, word) {
+    if (results.ex3[EX3[qIdx].id]) return;
+    builderState[qIdx].push({ wIdx, word });
+    document.getElementById(`ex3-chip-${qIdx}-${wIdx}`).classList.add('used');
+    drawBuilderZone(qIdx);
+  }
+
+  function removeWord(qIdx, pos) {
+    if (results.ex3[EX3[qIdx].id]) return;
+    const item = builderState[qIdx].splice(pos, 1)[0];
+    document.getElementById(`ex3-chip-${qIdx}-${item.wIdx}`).classList.remove('used');
+    drawBuilderZone(qIdx);
+  }
+
+  function drawBuilderZone(qIdx) {
+    const zone = document.getElementById(`ex3-zone-${qIdx}`);
+    zone.innerHTML = builderState[qIdx].map((item, pos) => `
+      <button type="button" class="chip placed" onclick="removeWord(${qIdx}, ${pos})">${item.word}</button>
+    `).join('');
+  }
+
+  function resetBuilder(qIdx) {
+    if (results.ex3[EX3[qIdx].id]) return;
+    builderState[qIdx] = [];
+    EX3[qIdx].words.forEach((_, wIdx) => {
+      document.getElementById(`ex3-chip-${qIdx}-${wIdx}`).classList.remove('used');
+    });
+    drawBuilderZone(qIdx);
+  }
+
+  function checkBuilder(qIdx) {
+    const q = EX3[qIdx];
+    if (results.ex3[q.id]) return;
+    const built = builderState[qIdx].map(i => i.word).join(' ').trim();
+    if (!built) return;
+
+    const isCorrect = built === q.answer;
+    results.ex3[q.id] = { chosen: built, correct: q.answer, isCorrect };
+
+    const card = document.getElementById(`ex3-card-${qIdx}`);
+    const fb = document.getElementById(`ex3-fb-${qIdx}`);
+    document.getElementById(`ex3-check-${qIdx}`).disabled = true;
+    document.getElementById(`ex3-reset-${qIdx}`).disabled = true;
+
+    if (isCorrect) {
+      card.classList.add('correct-card');
+      fb.innerHTML = '<span class="fb-ok">✅ Awesome detective work! +1 point</span>';
+      totalScore++;
+      streak++;
+      speak(q.answer.replace(' ?', '?'));
+    } else {
+      card.classList.add('wrong-card');
+      fb.innerHTML = `<span class="fb-err">❌ Correct order: <strong>${q.answer.replace(' ?', '?')}</strong></span>`;
+      streak = 0;
+    }
+    updateScoreUI();
+  }
+
+  // Navigation
+  function renderDots() {
+    const dots = document.getElementById('dots');
+    dots.innerHTML = '';
+    for (let i = 0; i < TOTAL_SCREENS; i++) {
+      const d = document.createElement('button');
+      d.className = 'dot' + (i === currentScreen ? ' active' : (i < currentScreen ? ' done' : ''));
+      d.title = 'Screen ' + (i + 1);
+      d.onclick = () => goToScreen(i);
+      dots.appendChild(d);
+    }
+    document.getElementById('pageNum').textContent = `${currentScreen + 1} / ${TOTAL_SCREENS}`;
+    document.getElementById('prevBtn').disabled = currentScreen === 0;
+    document.getElementById('nextBtn').disabled = currentScreen === TOTAL_SCREENS - 1;
+  }
+
+  function goToScreen(idx) {
+    document.getElementById(`screen-${currentScreen}`).classList.remove('active');
+    currentScreen = idx;
+    document.getElementById(`screen-${currentScreen}`).classList.add('active');
+    renderDots();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function changeScreen(delta) {
+    const next = currentScreen + delta;
+    if (next >= 0 && next < TOTAL_SCREENS) goToScreen(next);
+  }
+
+  function selectMood(btn) {
+    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedMood = btn.dataset.mood;
+  }
+
+  function formatExSummary(title, list, resObj) {
+    let right = 0;
+    const details = [];
+    list.forEach(q => {
+      const r = resObj[q.id];
+      if (!r) {
+        details.push(`${q.id}: skipped`);
+      } else if (r.isCorrect) {
+        right++;
+      } else {
+        details.push(`${q.id}: chose "${r.chosen}", correct "${r.correct}"`);
+      }
+    });
+    const suffix = details.length ? ` (${details.join('; ')})` : ' (all correct!)';
+    return `${title}: ${right}/${list.length}${suffix}`;
+  }
+
+  async function submitHomework() {
+    if (submitted) return;
+    const btn = document.getElementById('submitBtn');
+    const statusBox = document.getElementById('statusBox');
+
+    const payload = {
+      student: "Alina",
+      homework: "London Jobs Mystery — Jobs & Verb 'to be' (Negatives & Questions)",
+      score: `${totalScore} / 22`,
+      mood: selectedMood || "Not selected",
+      ex1_vocabulary: formatExSummary("Ex 1 (Jobs Clue Hunter)", EX1, results.ex1),
+      ex2_negatives: formatExSummary("Ex 2 (to be Negatives)", EX2, results.ex2),
+      ex3_questions: formatExSummary("Ex 3 (Question Builder)", EX3, results.ex3),
+      ex4_short_answers: formatExSummary("Ex 4 (Short Answers)", EX4, results.ex4),
+      writing_1_about_me: document.getElementById('w1').value.trim() || "(empty)",
+      writing_2_negative: document.getElementById('w2').value.trim() || "(empty)",
+      writing_3_family_friend: document.getElementById('w3').value.trim() || "(empty)",
+      writing_4_question: document.getElementById('w4').value.trim() || "(empty)"
+    };
+
+    submitted = true;
+    btn.disabled = true;
+    btn.textContent = "⏳ Sending...";
+    launchConfetti();
+
+    try {
+      const resp = await fetch("https://formspree.io/f/xqpqnvkk", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (resp.ok) {
+        btn.textContent = "✅ Homework Sent!";
+        statusBox.className = "status-box ok";
+        statusBox.innerHTML = `🎉 Amazing work, Alina! Your score is <strong>${totalScore} / 22</strong>. Your homework has been sent to your teacher!`;
+      } else {
+        throw new Error("Server error");
+      }
+    } catch (err) {
+      btn.textContent = "✅ Completed (Offline Mode)";
+      statusBox.className = "status-box warn";
+      statusBox.innerHTML = `🎉 Great job, Alina! Your score is <strong>${totalScore} / 22</strong>.<br>No internet right now — take a screenshot of this page and send it to your teacher!`;
+    }
+  }
+
+  // Simple Confetti
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ['#5C1E2E', '#B8873A', '#3D6B52', '#E8B968', '#D96B78'];
+    const pieces = Array.from({ length: 110 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height,
+      r: 5 + Math.random() * 6,
+      c: colors[Math.floor(Math.random() * colors.length)],
+      vy: 2.5 + Math.random() * 3.5,
+      vx: -1.5 + Math.random() * 3,
+      rot: Math.random() * 360
+    }));
+    let frames = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.y += p.vy;
+        p.x += p.vx;
+        p.rot += 4;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * Math.PI / 180);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6);
+        ctx.restore();
+      });
+      frames++;
+      if (frames < 170) requestAnimationFrame(draw);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    draw();
+  }
+
+  // Init
+  renderVocab();
+  renderMC(EX1, 'ex1List', 'ex1', true);
+  renderMC(EX2, 'ex2List', 'ex2', false);
+  renderEx3();
+  renderMC(EX4, 'ex4List', 'ex4', false);
+  renderDots();
+</script>
+</body>
+</html>
